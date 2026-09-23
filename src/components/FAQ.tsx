@@ -28,7 +28,7 @@ const faqs = [
   },
   {
     q: 'How does the 30-day trial work?',
-    a: 'Request a trial on any package and we email you a secure 30-day key — a founder-led process, not an automated funnel. You install on your own infrastructure, validate against your real schemas, and if it fits we invoice via Stripe. No auto-renewals.',
+    a: 'Sign in to the customer portal and request a trial for the package you want to evaluate. After approval, the portal provides the setup and offline-verifiable license for your self-hosted installation. You validate against your real schemas, and if it fits we invoice via Stripe. No auto-renewals.',
   },
   {
     q: 'Do I need the whole suite, or can I start small?',

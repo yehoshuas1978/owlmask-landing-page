@@ -14,6 +14,7 @@ import {
   type CatalogProduct,
   type ProductCode,
 } from '@/lib/catalog';
+import { portalOrigin } from '@/lib/portal';
 
 interface ProductPresentation {
   code: ProductCode;
@@ -176,7 +177,7 @@ const ProductsAndPricing = () => {
                     <div className="text-gray-500 text-sm mt-1">{formatBillingTerms(platform.billingPeriod)}</div>
                   </div>
                   <a 
-                    href={`mailto:founder@owlmask.com?subject=${encodeURIComponent(platform.name)}%20Trial`} 
+                    href={portalOrigin}
                     className={`px-8 py-4 rounded-xl font-bold transition-all hover:scale-[1.02] ${platform.btnClass}`}
                   >
                     Request {platform.trialDays}-Day Trial
@@ -219,7 +220,7 @@ const ProductsAndPricing = () => {
                     <div className="mt-1 max-w-44 text-xs text-gray-500">{formatBillingTerms(product.billingPeriod)}</div>
                   </div>
                   <a 
-                    href={`mailto:founder@owlmask.com?subject=${encodeURIComponent(product.name)}%20Trial`} 
+                    href={portalOrigin}
                     className={`px-4 py-2 rounded-lg text-sm font-bold transition-colors border border-transparent ${product.btnClass}`}
                   >
                     {product.trialDays}-Day Trial
@@ -238,7 +239,7 @@ const ProductsAndPricing = () => {
                 <div>
                     <div className="w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 flex items-center justify-center font-bold text-xl mx-auto mb-4 border border-blue-500/30">1</div>
                     <h4 className="text-lg font-semibold text-white mb-2">Request Trial</h4>
-                    <p className="text-gray-400 text-sm">Click request on any package. We manually generate and email you a secure {catalog[0].trialDays}-day trial key.</p>
+                    <p className="text-gray-400 text-sm">Open the customer portal, sign in, and request a {catalog[0].trialDays}-day trial for the package you want to evaluate.</p>
                 </div>
                 <div>
                     <div className="w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 flex items-center justify-center font-bold text-xl mx-auto mb-4 border border-purple-500/30">2</div>
@@ -301,7 +302,7 @@ const ProductsAndPricing = () => {
                   <div className="mt-1 text-sm text-gray-500">{formatBillingTerms(selectedProduct.billingPeriod)}</div>
                 </div>
                 <a 
-                  href={`mailto:founder@owlmask.com?subject=${encodeURIComponent(selectedProduct.name)}%20Trial`} 
+                  href={portalOrigin}
                   className={`px-6 py-3 rounded-lg font-bold transition-colors border ${selectedProduct.borderClass} ${selectedProduct.btnClass} hover:bg-white hover:text-black`}
                 >
                   Request {selectedProduct.trialDays}-Day Trial

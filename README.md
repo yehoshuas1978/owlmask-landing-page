@@ -35,6 +35,10 @@ the public product catalog and authentication status, for example
 to the origin. If it is unset, unreachable, or returns an invalid catalog
 contract, the site uses the deployment-safe static catalog.
 
+`NEXT_PUBLIC_PORTAL_APP_URL` is the browser-facing customer portal used by the
+site's portal links, for example `http://localhost:9081` in local development.
+It defaults to `https://app.owltable.net` when unset.
+
 The portal's
 [`V2__seed_catalog.sql`](https://github.com/yehoshuas1978/owlmask-portal/blob/04542061a1367168d5b77be83d7948b3eadb6574/backend/src/main/resources/db/migration/V2__seed_catalog.sql)
 is the pricing source of truth. The runtime-parsed

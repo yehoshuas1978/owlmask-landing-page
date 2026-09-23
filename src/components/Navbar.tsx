@@ -4,20 +4,15 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { Menu, X } from 'lucide-react';
 import { useState, useEffect } from 'react';
-import { normalizePortalOrigin } from '@/lib/catalog';
+import { portalApiOrigin, portalOrigin, portalUrl } from '@/lib/portal';
 
 const navLinks = [
-  { href: '/get-started', label: 'Get started' },
   { href: '/#videos', label: 'Videos' },
   { href: '/#pricing', label: 'Pricing' },
   { href: '/compare/delphix-alternative', label: 'Compare' },
   { href: '/blog', label: 'Blog' },
   { href: '/docs/intro', label: 'Documentation' },
 ];
-
-// Portal endpoints only exist when a portal URL is configured (e.g. local dev
-// with NEXT_PUBLIC_PORTAL_URL=http://localhost:9080). Never fetch otherwise.
-const portalOrigin = normalizePortalOrigin(process.env.NEXT_PUBLIC_PORTAL_URL);
 
 export default function Navbar({ withMarginTop }: { withMarginTop?: boolean }) {
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -26,9 +21,9 @@ export default function Navbar({ withMarginTop }: { withMarginTop?: boolean }) {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
 
   useEffect(() => {
-    if (!portalOrigin) return;
+    if (!portalApiOrigin) return;
     // Check for global SSO cookie session
-    fetch(`${portalOrigin}/api/v1/auth/status`, { credentials: 'include' })
+    fetch(`${portalApiOrigin}/api/v1/auth/status`, { credentials: 'include' })
       .then(res => res.json())
       .then(data => setIsAuthenticated(data.authenticated === true))
       .catch(() => setIsAuthenticated(false));
@@ -60,18 +55,14 @@ export default function Navbar({ withMarginTop }: { withMarginTop?: boolean }) {
           </div>
 
           <div className="flex items-center gap-6">
-            {/* The "Log in" link that used to sit here pointed at /login, a
-                simulated login page, so it promised an account journey that did
-                not exist. The dashboard branch below is real: it appears only
-                for a genuine portal SSO session. */}
             {!isAuthenticated ? (
-              <a href="mailto:founder@owlmask.com?subject=OwlTable%20guided%20trial" className="hidden md:block text-sm font-medium bg-blue-600 hover:bg-blue-500 text-white px-4 py-2 rounded-lg transition-colors shadow-glow-sm">
-                Request trial
+              <a href={portalOrigin} className="hidden md:block text-sm font-medium bg-blue-600 hover:bg-blue-500 text-white px-4 py-2 rounded-lg transition-colors shadow-glow-sm">
+                Customer portal
               </a>
             ) : (
-              <Link href="https://app.owltable.net/dashboard" className="hidden md:block text-sm font-medium bg-purple-600 hover:bg-purple-500 text-white px-4 py-2 rounded-lg transition-colors shadow-glow-sm">
+              <a href={portalUrl('/dashboard')} className="hidden md:block text-sm font-medium bg-purple-600 hover:bg-purple-500 text-white px-4 py-2 rounded-lg transition-colors shadow-glow-sm">
                 Go to Dashboard
-              </Link>
+              </a>
             )}
             <button
               className="md:hidden text-gray-300"
@@ -98,8 +89,8 @@ export default function Navbar({ withMarginTop }: { withMarginTop?: boolean }) {
                 </Link>
               ))}
               <div className="mt-2 flex items-center gap-3 px-3">
-                <a href="mailto:founder@owlmask.com?subject=OwlTable%20guided%20trial" onClick={() => setMobileOpen(false)} className="flex-1 rounded-lg bg-blue-600 px-4 py-2.5 text-center text-sm font-semibold text-white transition-colors hover:bg-blue-500">
-                  Request trial
+                <a href={isAuthenticated ? portalUrl('/dashboard') : portalOrigin} onClick={() => setMobileOpen(false)} className="flex-1 rounded-lg bg-blue-600 px-4 py-2.5 text-center text-sm font-semibold text-white transition-colors hover:bg-blue-500">
+                  {isAuthenticated ? 'Go to Dashboard' : 'Customer portal'}
                 </a>
               </div>
             </div>

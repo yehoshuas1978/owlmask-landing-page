@@ -1,5 +1,6 @@
 import Link from 'next/link';
-import { Mail, PlayCircle, FileText } from 'lucide-react';
+import { ExternalLink, PlayCircle, FileText } from 'lucide-react';
+import { portalOrigin } from '@/lib/portal';
 
 export default function Footer() {
     return (
@@ -9,16 +10,11 @@ export default function Footer() {
                     <div>
                         <h3 className="text-white font-semibold mb-4">Product</h3>
                         <ul className="space-y-2">
-                            <li><Link href="/get-started" className="text-gray-400 hover:text-white text-sm transition-colors">Get started</Link></li>
+                            <li><a href={portalOrigin} className="text-gray-400 hover:text-white text-sm transition-colors">Customer portal</a></li>
                             <li><Link href="/#features" className="text-gray-400 hover:text-white text-sm transition-colors">Features</Link></li>
                             <li><Link href="/#videos" className="text-gray-400 hover:text-white text-sm transition-colors">Videos</Link></li>
                             <li><Link href="/#faq" className="text-gray-400 hover:text-white text-sm transition-colors">FAQ</Link></li>
                             <li><Link href="/#pricing" className="text-gray-400 hover:text-white text-sm transition-colors">Pricing</Link></li>
-                            <li>
-                                <a href="mailto:founder@owlmask.com?subject=Eval%20bundle%20request" className="text-gray-400 hover:text-white text-sm transition-colors">
-                                    Request eval bundle
-                                </a>
-                            </li>
                             <li><Link href="/docs/intro" className="text-gray-400 hover:text-white text-sm transition-colors">Documentation</Link></li>
                         </ul>
                     </div>
@@ -27,7 +23,6 @@ export default function Footer() {
                         <ul className="space-y-2">
                             <li><Link href="/blog" className="text-gray-400 hover:text-white text-sm transition-colors">Blog</Link></li>
                             <li><Link href="/resources" className="text-gray-400 hover:text-white text-sm transition-colors">Whitepapers & Guides</Link></li>
-                            <li><a href="mailto:founder@owlmask.com" className="text-gray-400 hover:text-white text-sm transition-colors">Contact</a></li>
                         </ul>
                     </div>
                     <div>
@@ -44,8 +39,8 @@ export default function Footer() {
                         <h3 className="text-white font-semibold mb-4">Connect</h3>
                         <ul className="space-y-2">
                             <li>
-                                <a href="mailto:founder@owlmask.com" className="inline-flex items-center gap-2 text-gray-400 hover:text-white text-sm transition-colors">
-                                    <Mail size={15} /> founder@owlmask.com
+                                <a href={portalOrigin} className="inline-flex items-center gap-2 text-gray-400 hover:text-white text-sm transition-colors">
+                                    <ExternalLink size={15} /> Open customer portal
                                 </a>
                             </li>
                             <li>

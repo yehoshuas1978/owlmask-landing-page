@@ -2,15 +2,15 @@
 
 import { motion } from 'framer-motion';
 import { ArrowRight, Container, Handshake, UserRound } from 'lucide-react';
-import Link from 'next/link';
+import { portalOrigin } from '@/lib/portal';
 
 const offers = [
   {
     icon: Container,
     title: 'Evaluate in minutes, on your machine',
-    text: 'Request the eval bundle and docker compose up brings OwlTable to life with a guided golden-path dashboard — connect, discover, mask, validate on sample data. No production access, nothing leaves your laptop.',
-    href: '/get-started',
-    linkLabel: 'See the 15-minute walkthrough',
+    text: 'Use the customer portal to request a trial and get the self-hosted setup for OwlTable. Run the guided golden path — connect, discover, mask, and validate on sample data — without sending production data to us.',
+    href: portalOrigin,
+    linkLabel: 'Open the customer portal',
   },
   {
     icon: Handshake,
@@ -51,9 +51,9 @@ export default function EarlyAccess() {
               <h3 className="mt-6 text-xl font-semibold text-white">{offer.title}</h3>
               <p className="mt-3 text-sm leading-7 text-slate-400">{offer.text}</p>
               {'href' in offer && offer.href ? (
-                <Link href={offer.href} className="mt-4 inline-flex items-center gap-1 text-sm font-medium text-violet-300 transition hover:text-violet-200">
+                <a href={offer.href} className="mt-4 inline-flex items-center gap-1 text-sm font-medium text-violet-300 transition hover:text-violet-200">
                   {offer.linkLabel} <ArrowRight className="h-3.5 w-3.5" />
-                </Link>
+                </a>
               ) : null}
             </motion.article>
           ))}
@@ -72,10 +72,10 @@ export default function EarlyAccess() {
             <footer className="mt-3 text-sm font-semibold text-violet-300">— Founder, OwlMask</footer>
           </blockquote>
           <a
-            href="mailto:founder@owlmask.com?subject=Design%20partner%20%2B%20eval%20bundle"
+            href={portalOrigin}
             className="group inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-violet-500 px-6 py-3.5 font-semibold text-white transition hover:bg-violet-400 hover:shadow-[0_0_34px_rgba(139,92,246,.4)]"
           >
-            Become a design partner <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+            Start in the portal <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
           </a>
         </motion.div>
       </div>

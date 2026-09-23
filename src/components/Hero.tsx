@@ -3,6 +3,7 @@
 import { motion } from 'framer-motion';
 import { ArrowRight, CheckCircle2, Database, PlayCircle, ShieldCheck, Sparkles } from 'lucide-react';
 import Link from 'next/link';
+import { portalOrigin } from '@/lib/portal';
 
 const workflowSteps = [
   { label: 'Connect production safely', tone: 'bg-slate-400' },
@@ -36,9 +37,9 @@ export default function Hero() {
             <strong className="font-semibold text-white">OwlTable</strong> gives data teams a clear, governed way to provision realistic test databases—then OwlMask SDKs, local AI, and automation extend that control into engineering workflows.
           </p>
           <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-            <Link href="/get-started" className="group inline-flex items-center justify-center gap-2 rounded-xl bg-blue-500 px-6 py-3.5 font-semibold text-white transition hover:bg-blue-400 hover:shadow-[0_0_34px_rgba(59,130,246,.4)]">
-              Get started in 15 minutes <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-            </Link>
+            <a href={portalOrigin} className="group inline-flex items-center justify-center gap-2 rounded-xl bg-blue-500 px-6 py-3.5 font-semibold text-white transition hover:bg-blue-400 hover:shadow-[0_0_34px_rgba(59,130,246,.4)]">
+              Open customer portal <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+            </a>
             <a href="#videos" className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/[0.03] px-6 py-3.5 font-semibold text-slate-100 transition hover:border-white/30 hover:bg-white/[0.08]">
               <PlayCircle className="h-5 w-5 text-cyan-300" /> Watch the 2:42 demo
             </a>

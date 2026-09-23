@@ -2,6 +2,7 @@
 
 import { motion } from 'framer-motion';
 import { ArrowRight, PlayCircle } from 'lucide-react';
+import { portalOrigin } from '@/lib/portal';
 
 export default function FinalCTA() {
   return (
@@ -16,8 +17,8 @@ export default function FinalCTA() {
             Put OwlTable on your own infrastructure and take a real schema from raw copy to masked, validated, evidence-backed test data — inside your 30-day trial.
           </p>
           <div className="mt-9 flex flex-col justify-center gap-3 sm:flex-row">
-            <a href="mailto:founder@owlmask.com?subject=OwlTable%20guided%20trial" className="group inline-flex items-center justify-center gap-2 rounded-xl bg-blue-500 px-7 py-4 font-semibold text-white transition hover:bg-blue-400 hover:shadow-[0_0_34px_rgba(59,130,246,.4)]">
-              Request a guided trial <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+            <a href={portalOrigin} className="group inline-flex items-center justify-center gap-2 rounded-xl bg-blue-500 px-7 py-4 font-semibold text-white transition hover:bg-blue-400 hover:shadow-[0_0_34px_rgba(59,130,246,.4)]">
+              Request a trial in the portal <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
             </a>
             <a href="#videos" className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/[0.03] px-7 py-4 font-semibold text-slate-100 transition hover:border-white/30 hover:bg-white/[0.08]">
               <PlayCircle className="h-5 w-5 text-cyan-300" /> Watch it work first

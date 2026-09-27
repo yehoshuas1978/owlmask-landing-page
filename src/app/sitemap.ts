@@ -34,7 +34,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
             changeFrequency: 'monthly',
             priority: 0.9,
         },
-        ...['delphix-alternative', 'tonic-alternative', 'diy-masking-scripts'].map((slug) => ({
+        ...['delphix-alternative', 'tonic-alternative', 'diy-masking-scripts', 'llm-privacy-gateway'].map((slug) => ({
             url: `https://www.owltable.net/compare/${slug}`,
             lastModified: new Date(),
             changeFrequency: 'monthly' as const,

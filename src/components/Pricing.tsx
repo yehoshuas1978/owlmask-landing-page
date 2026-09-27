@@ -64,7 +64,7 @@ const DEVELOPER_PRESENTATION: readonly ProductPresentation[] = [
     colorClass: 'text-amber-400',
     borderClass: 'border-amber-500/30',
     btnClass: 'bg-amber-500/10 text-amber-400 hover:bg-amber-500/20',
-    advantage: 'Extend structured-data controls into text-heavy systems while keeping the workflow close to your environment.'
+    advantage: 'A dedicated, fail-closed LLM egress gateway that masks PII before reaching external AI providers, preserves exact figures for payroll & financial reasoning, and rehydrates responses client-side without storing your data.'
   },
   {
     code: 'owlmask-code',

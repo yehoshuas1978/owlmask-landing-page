@@ -35,8 +35,16 @@ const faqs = [
     a: 'Start with OwlTable, the flagship provisioning platform — it covers discovery, masking, subsetting, and validation end to end. Add OwlMask SDK for in-app masking, OwlMask LLM for free-text PII, or OwlMask Code for automated policy configuration when you need them.',
   },
   {
-    q: 'What about PII hiding in free-text and JSON columns?',
-    a: 'Structured classifiers catch typed columns; OwlMask LLM handles the rest — notes, tickets, JSON blobs — with local generative masking, and anything uncertain lands in a human review queue instead of being silently skipped.',
+    q: 'What about PII hiding in free-text, RAG documents, and prompt egress?',
+    a: 'Structured classifiers catch typed columns; OwlMask LLM acts as an egress firewall for free-text, support tickets, RAG files, and AI prompts. Point it at a local runtime (Ollama) and nothing leaves your network; point it at external providers (OpenAI, Claude, Gemini) and only masked text is sent — with strict fail-closed enforcement if masking is uncertain.',
+  },
+  {
+    q: 'Why use OwlMask LLM instead of cloud DLP services like Google Cloud SDP or AWS Comprehend?',
+    a: 'Cloud DLP APIs require transmitting sensitive, unmasked customer data to an external cloud just to mask it, violating data sovereignty and accumulating unpredictable per-character costs. OwlMask LLM deploys 100% inside your VPC as a hardened, air-gapped egress firewall. Original text is never stored or logged, and fail-closed assurance ensures that if masking is unassured, provider calls are blocked before any byte leaves your network.',
+  },
+  {
+    q: 'Can an LLM still do accurate math and analysis on masked financial or payroll text?',
+    a: 'Yes. Traditional maskers replace numbers with generic tokens (like [NUMBER]), which destroys an AI model’s ability to calculate taxes, check gross-to-net, or audit invoices. OwlMask’s domain profiles (like payroll-ai) pseudonymize employee names and SSNs into numbered placeholders (<PERSON_1>) while passing financial figures, rates, and hours byte-for-byte. The response includes an entity mapping so your client can safely rehydrate names locally without the proxy retaining any de-identification database.',
   },
 ];
 

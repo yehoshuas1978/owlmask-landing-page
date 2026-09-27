@@ -23,7 +23,7 @@ const features = [
     {
         icon: Zap,
         title: 'OwlMask LLM',
-        description: 'Data-safety controls for unstructured free-text columns. Point it at a local runtime (Ollama) and nothing leaves; point it at a hosted model and only masked text is sent — never the original.',
+        description: 'A zero-trust AI egress firewall. Enforces fail-closed masking before LLM calls, preserves numerical math for payroll/financial reasoning, and rehydrates responses client-side without storing your data.',
         className: 'md:col-span-1 md:row-span-1 glass-card p-6 bg-black/40 hover:bg-[#1a1f2e]/60',
         iconBg: 'bg-amber-500/20 text-amber-400',
         large: false

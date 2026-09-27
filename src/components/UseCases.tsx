@@ -22,9 +22,9 @@ const useCases = [
     },
     {
         icon: Lock,
-        title: 'Security & AI Teams',
-        description: 'Leverage OwlMask LLM — fine-tuned local models — for generative masking of unstructured free-text columns without sending data to any external AI API.',
-        benefits: ['Local execution', 'Generative context', 'PHI/PII detection'],
+        title: 'AI Engineers & Security Teams',
+        description: 'Deploy OwlMask LLM as a zero-trust egress firewall. Forward masked prompts to external LLMs (OpenAI, Claude, Gemini) or keep sensitive numbers in-environment with local models—with guaranteed fail-closed enforcement.',
+        benefits: ['Fail-closed egress firewall', 'Preserves math & calculations', 'Stateless client-side rehydration'],
         color: 'from-emerald-500 to-teal-600',
         dotColor: 'bg-emerald-400'
     },

@@ -15,23 +15,23 @@ const features = [
     {
         icon: Code,
         title: 'OwlMask SDK',
-        description: 'Headless SDK capabilities for extending privacy controls into CI/CD and application workflows.',
+        description: 'Self-hosted REST API for programmatic PII detection and masking across text, PDFs, and raster images in your services and pipelines.',
         className: 'md:col-span-1 md:row-span-1 glass-card p-6 bg-black/40 hover:bg-[#1a1f2e]/60',
         iconBg: 'bg-purple-500/20 text-purple-400',
         large: false
     },
     {
         icon: Zap,
-        title: 'OwlMask LLM',
-        description: 'A zero-trust AI egress firewall. Enforces fail-closed masking before LLM calls, preserves numerical math for payroll/financial reasoning, and rehydrates responses client-side without storing your data.',
+        title: 'Built-In AI Guardrails',
+        description: 'Optional LiteLLM guardrail plugin, document extraction for RAG, math-preserving payroll profiles, and streaming rehydration — all powered by OwlMask SDK.',
         className: 'md:col-span-1 md:row-span-1 glass-card p-6 bg-black/40 hover:bg-[#1a1f2e]/60',
         iconBg: 'bg-amber-500/20 text-amber-400',
         large: false
     },
     {
         icon: GitBranch,
-        title: 'OwlMask Code',
-        description: 'An autonomous coding agent that inspects schemas and accelerates masking policy configuration.',
+        title: 'PII Discovery & Validation',
+        description: 'Scan schemas automatically, review sensitive-column classifications, and re-scan provisioned targets to produce downloadable evidence packs.',
         className: 'md:col-span-1 md:row-span-1 glass-card p-6 bg-black/40 hover:bg-[#1a1f2e]/60',
         iconBg: 'bg-emerald-500/20 text-emerald-400',
         large: false

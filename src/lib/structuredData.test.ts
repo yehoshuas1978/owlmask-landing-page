@@ -11,7 +11,7 @@ describe('product JSON-LD', () => {
   it('publishes qualified annual per-installation offers for the canonical catalog', () => {
     const products = buildProductJsonLd();
 
-    expect(products).toHaveLength(5);
+    expect(products).toHaveLength(2);
     products.forEach((data, index) => {
       const product = FALLBACK_CATALOG[index];
       const offer = data.offers as Record<string, unknown>;

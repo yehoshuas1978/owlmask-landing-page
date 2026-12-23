@@ -23,16 +23,16 @@ const useCases = [
     {
         icon: Lock,
         title: 'AI Engineers & Security Teams',
-        description: 'Deploy OwlMask LLM as a zero-trust egress firewall. Forward masked prompts to external LLMs (OpenAI, Claude, Gemini) or keep sensitive numbers in-environment with local models—with guaranteed fail-closed enforcement.',
-        benefits: ['Fail-closed egress firewall', 'Preserves math & calculations', 'Stateless client-side rehydration'],
+        description: 'Call OwlMask SDK directly from your application backend or pair it with the built-in LiteLLM guardrail to mask prompts and documents before external AI calls—while keeping original PII inside your network.',
+        benefits: ['Direct API or LiteLLM guardrail', 'Preserves math & calculations', 'Streaming entity rehydration'],
         color: 'from-emerald-500 to-teal-600',
         dotColor: 'bg-emerald-400'
     },
     {
         icon: Workflow,
-        title: 'DevOps & Automation',
-        description: 'Let OwlMask Code — the autonomous coding agent — scan your CI/CD databases and automatically generate and test the YAML masking configuration files.',
-        benefits: ['Zero-touch config', 'Schema discovery', 'Automated testing'],
+        title: 'DevOps & QA Automation',
+        description: 'Schedule repeatable database refreshes in OwlTable with pre-flight readiness checks, referential subsetting, and signed validation evidence packs for every run.',
+        benefits: ['Readiness-gated jobs', 'Referential subsetting', 'Signed evidence packs'],
         color: 'from-amber-500 to-orange-600',
         dotColor: 'bg-amber-400'
     }

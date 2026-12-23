@@ -8,7 +8,7 @@ import JsonLd from './JsonLd';
 const faqs = [
   {
     q: 'Where does OwlMask run — does my data leave my network?',
-    a: 'Everything installs on your own servers. OwlTable connects to your databases from inside your network, and OwlMask LLM runs its models locally. No production data is sent to us or to any external AI API.',
+    a: 'Everything installs on your own servers. OwlTable connects to your databases from inside your network, and OwlMask SDK runs its masking models locally. No production data is sent to us or to any external AI API.',
   },
   {
     q: 'Which databases are supported?',
@@ -31,16 +31,16 @@ const faqs = [
     a: 'Sign in to the customer portal and request a trial for the package you want to evaluate. After approval, the portal provides the setup and offline-verifiable license for your self-hosted installation. You validate against your real schemas, and if it fits we invoice via Stripe. No auto-renewals.',
   },
   {
-    q: 'Do I need the whole suite, or can I start small?',
-    a: 'Start with OwlTable, the flagship provisioning platform — it covers discovery, masking, subsetting, and validation end to end. Add OwlMask SDK for in-app masking, OwlMask LLM for free-text PII, or OwlMask Code for automated policy configuration when you need them.',
+    q: 'Do I need both products, or can I start with one?',
+    a: 'Start with whichever workflow you need. OwlTable covers database discovery, masking, subsetting, and validation end to end (and includes the SDK capabilities it needs internally). Choose OwlMask SDK when you want a self-hosted PII masking API and optional LiteLLM guardrail directly inside your own services.',
   },
   {
-    q: 'What about PII hiding in free-text, RAG documents, and prompt egress?',
-    a: 'Structured classifiers catch typed columns; OwlMask LLM acts as an egress firewall for free-text, support tickets, RAG files, and AI prompts. Point it at a local runtime (Ollama) and nothing leaves your network; point it at external providers (OpenAI, Claude, Gemini) and only masked text is sent — with strict fail-closed enforcement if masking is uncertain.',
+    q: 'What about PII hiding in free-text, RAG documents, and AI prompts?',
+    a: 'Structured classifiers catch typed database columns; OwlMask SDK handles free-text, support tickets, PDFs, images, and AI prompts inside your perimeter. Call its REST API directly from your backend or enable its bundled LiteLLM guardrail so only masked text reaches external providers (OpenAI, Claude, Gemini) — or run fully locally with Ollama.',
   },
   {
-    q: 'Why use OwlMask LLM instead of cloud DLP services like Google Cloud SDP or AWS Comprehend?',
-    a: 'Cloud DLP APIs require transmitting sensitive, unmasked customer data to an external cloud just to mask it, violating data sovereignty and accumulating unpredictable per-character costs. OwlMask LLM deploys 100% inside your VPC as a hardened, air-gapped egress firewall. Original text is never stored or logged, and fail-closed assurance ensures that if masking is unassured, provider calls are blocked before any byte leaves your network.',
+    q: 'Why use OwlMask SDK instead of cloud DLP services like Google Cloud SDP or AWS Comprehend?',
+    a: 'Cloud DLP APIs require transmitting sensitive, unmasked customer data to an external cloud just to mask it, violating data sovereignty and accumulating unpredictable per-character costs. OwlMask SDK deploys 100% inside your VPC with a flat annual license, built-in assurance policies, and no outbound vendor calls.',
   },
   {
     q: 'Can an LLM still do accurate math and analysis on masked financial or payroll text?',

@@ -7,9 +7,6 @@ export type BillingPeriod = (typeof BILLING_PERIODS)[number];
 export const PRODUCT_CODES = [
   'owltable',
   'owlmask-sdk',
-  'owlmask-llm',
-  'owlmask-code',
-  'owlmask-complete',
 ] as const;
 
 export type ProductCode = (typeof PRODUCT_CODES)[number];
@@ -46,8 +43,8 @@ export interface CatalogProduct {
   trialDays: number;
 }
 
-// Keep this deployment-safe fallback in lockstep with the portal's
-// V2__seed_catalog.sql. A valid live response replaces all five entries.
+// Keep this deployment-safe fallback in lockstep with the portal's Flyway
+// catalog migrations. A valid live response replaces both entries.
 export const FALLBACK_CATALOG: readonly CatalogProduct[] = [
   {
     code: 'owltable',
@@ -62,30 +59,6 @@ export const FALLBACK_CATALOG: readonly CatalogProduct[] = [
     name: 'OwlMask SDK',
     description: 'Embeddable data-masking capabilities for teams that want to put privacy controls directly into their own services and pipelines.',
     priceMonthlyCents: 4900,
-    billingPeriod: 'YEARLY',
-    trialDays: 30,
-  },
-  {
-    code: 'owlmask-llm',
-    name: 'OwlMask LLM',
-    description: 'Core masking tools with local generative capabilities for sensitive, unstructured free-text data.',
-    priceMonthlyCents: 9900,
-    billingPeriod: 'YEARLY',
-    trialDays: 30,
-  },
-  {
-    code: 'owlmask-code',
-    name: 'OwlMask Code',
-    description: 'Automation to inspect schemas, identify sensitive-data candidates, and accelerate masking configuration work.',
-    priceMonthlyCents: 14900,
-    billingPeriod: 'YEARLY',
-    trialDays: 30,
-  },
-  {
-    code: 'owlmask-complete',
-    name: 'OwlMask Complete Suite',
-    description: 'OwlTable for data operations, plus the headless SDKs, local AI masking capabilities, and engineering automation tools in the broader OwlMask ecosystem.',
-    priceMonthlyCents: 64900,
     billingPeriod: 'YEARLY',
     trialDays: 30,
   },
@@ -151,17 +124,17 @@ export function mapCatalogResponse(value: unknown): CatalogProduct[] | null {
     if (matches.length !== 1) return null;
 
     const product = matches[0];
-    const standardPlans = product.plans.filter((plan) => plan.code === 'standard');
+    const proPlans = product.plans.filter((plan) => plan.code === 'pro');
     const trialPlans = product.plans.filter((plan) => plan.code === 'trial');
-    if (standardPlans.length !== 1 || trialPlans.length !== 1) return null;
+    if (proPlans.length !== 1 || trialPlans.length !== 1) return null;
 
-    const standard = standardPlans[0];
+    const pro = proPlans[0];
     const trial = trialPlans[0];
     if (!product.name.trim()
       || !product.description?.trim()
-      || standard.priceMonthlyCents === null
-      || standard.billingPeriod !== 'YEARLY'
-      || standard.trialDays !== null
+      || pro.priceMonthlyCents === null
+      || pro.billingPeriod !== 'YEARLY'
+      || pro.trialDays !== null
       || trial.priceMonthlyCents !== null
       || trial.billingPeriod !== 'ONE_TIME'
       || trial.trialDays === null) {
@@ -172,8 +145,8 @@ export function mapCatalogResponse(value: unknown): CatalogProduct[] | null {
       code,
       name: product.name,
       description: product.description,
-      priceMonthlyCents: standard.priceMonthlyCents,
-      billingPeriod: standard.billingPeriod,
+      priceMonthlyCents: pro.priceMonthlyCents,
+      billingPeriod: pro.billingPeriod,
       trialDays: trial.trialDays,
     });
   }

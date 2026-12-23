@@ -4,7 +4,7 @@ const comparisons = [
     { slug: 'delphix-alternative', label: 'OwlTable vs. Delphix' },
     { slug: 'tonic-alternative', label: 'OwlTable vs. SaaS masking platforms' },
     { slug: 'diy-masking-scripts', label: 'OwlTable vs. DIY masking scripts' },
-    { slug: 'llm-privacy-gateway', label: 'OwlMask LLM vs. Cloud DLPs & Private AI' },
+    { slug: 'llm-privacy-gateway', label: 'OwlMask SDK vs. Cloud DLPs & Private AI' },
 ];
 
 export default function CompareLinks({ current }: { current: string }) {

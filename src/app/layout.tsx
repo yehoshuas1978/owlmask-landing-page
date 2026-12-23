@@ -64,13 +64,10 @@ export default function RootLayout({
                 "url": "https://www.owltable.net",
                 "logo": "https://www.owltable.net/owltable-logo.jpg",
                 "email": "founder@owlmask.com",
-                "description": "OwlMask builds the OwlTable data provisioning platform and the OwlMask SDK, LLM, and Code tools for safe, realistic test data.",
+                "description": "OwlMask builds the OwlTable data provisioning platform and the OwlMask SDK for safe, realistic test data and privacy-preserving AI workflows.",
                 "brand": [
                   { "@type": "Brand", "name": "OwlTable Data Provisioning Platform" },
-                  { "@type": "Brand", "name": "OwlMask SDK" },
-                  { "@type": "Brand", "name": "OwlMask LLM" },
-                  { "@type": "Brand", "name": "OwlMask Code" },
-                  { "@type": "Brand", "name": "OwlMask Complete Suite" }
+                  { "@type": "Brand", "name": "OwlMask SDK" }
                 ]
               })
             }}

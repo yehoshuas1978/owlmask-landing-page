@@ -44,7 +44,7 @@ function replacePlan(
 }
 
 describe('catalog contract', () => {
-  it('runtime parses the pinned portal v1.0 five-product response', () => {
+  it('runtime parses the pinned portal v1.0 two-product response', () => {
     const response = parsedPortalFixture();
 
     expect(response.contractVersion).toBe('1.0');
@@ -63,28 +63,10 @@ describe('catalog contract', () => {
         'OwlMask SDK',
         'Embeddable data-masking capabilities for teams that want to put privacy controls directly into their own services and pipelines.',
       ],
-      [
-        'owlmask-llm',
-        'OwlMask LLM',
-        'Core masking tools with local generative capabilities for sensitive, unstructured free-text data.',
-      ],
-      [
-        'owlmask-code',
-        'OwlMask Code',
-        'Automation to inspect schemas, identify sensitive-data candidates, and accelerate masking configuration work.',
-      ],
-      [
-        'owlmask-complete',
-        'OwlMask Complete Suite',
-        'OwlTable for data operations, plus the headless SDKs, local AI masking capabilities, and engineering automation tools in the broader OwlMask ecosystem.',
-      ],
     ]);
     expect(response.products.map((product) => [product.code, product.bundleOf])).toEqual([
       ['owltable', null],
       ['owlmask-sdk', null],
-      ['owlmask-llm', null],
-      ['owlmask-code', null],
-      ['owlmask-complete', ['owltable', 'owlmask-sdk', 'owlmask-llm', 'owlmask-code']],
     ]);
   });
 
@@ -105,35 +87,14 @@ describe('catalog contract', () => {
         code: 'owltable',
         plans: [
           { code: 'trial', name: 'Trial', priceMonthlyCents: null, billingPeriod: 'ONE_TIME', trialDays: 30 },
-          { code: 'standard', name: 'Standard', priceMonthlyCents: 49900, billingPeriod: 'YEARLY', trialDays: null },
+          { code: 'pro', name: 'Pro', priceMonthlyCents: 49900, billingPeriod: 'YEARLY', trialDays: null },
         ],
       },
       {
         code: 'owlmask-sdk',
         plans: [
           { code: 'trial', name: 'Trial', priceMonthlyCents: null, billingPeriod: 'ONE_TIME', trialDays: 30 },
-          { code: 'standard', name: 'Standard', priceMonthlyCents: 4900, billingPeriod: 'YEARLY', trialDays: null },
-        ],
-      },
-      {
-        code: 'owlmask-llm',
-        plans: [
-          { code: 'trial', name: 'Trial', priceMonthlyCents: null, billingPeriod: 'ONE_TIME', trialDays: 30 },
-          { code: 'standard', name: 'Standard', priceMonthlyCents: 9900, billingPeriod: 'YEARLY', trialDays: null },
-        ],
-      },
-      {
-        code: 'owlmask-code',
-        plans: [
-          { code: 'trial', name: 'Trial', priceMonthlyCents: null, billingPeriod: 'ONE_TIME', trialDays: 30 },
-          { code: 'standard', name: 'Standard', priceMonthlyCents: 14900, billingPeriod: 'YEARLY', trialDays: null },
-        ],
-      },
-      {
-        code: 'owlmask-complete',
-        plans: [
-          { code: 'trial', name: 'Trial', priceMonthlyCents: null, billingPeriod: 'ONE_TIME', trialDays: 30 },
-          { code: 'standard', name: 'Standard', priceMonthlyCents: 64900, billingPeriod: 'YEARLY', trialDays: null },
+          { code: 'pro', name: 'Pro', priceMonthlyCents: 4900, billingPeriod: 'YEARLY', trialDays: null },
         ],
       },
     ]);
@@ -150,42 +111,53 @@ describe('catalog contract', () => {
       {
         code: 'owltable',
         features: {
-          trial: { engines: ['postgresql', 'mysql', 'sqlserver'], scheduling: true, validation_evidence: true },
-          standard: { engines: ['postgresql', 'mysql', 'sqlserver'], scheduling: true, validation_evidence: true },
+          trial: {
+            engines: ['postgresql', 'mysql', 'sqlserver'],
+            scheduling: true,
+            validation_evidence: true,
+            cloud_storage: true,
+            row_level_compare: true,
+            tabularSynthesis: true,
+            pdfRedaction: true,
+          },
+          pro: {
+            engines: ['postgresql', 'mysql', 'sqlserver'],
+            scheduling: true,
+            validation_evidence: true,
+            cloud_storage: true,
+            row_level_compare: true,
+            tabularSynthesis: true,
+            pdfRedaction: true,
+          },
         },
         limits: {
-          trial: { seats: 10, installations: 1, max_source_connections: 5 },
-          standard: { seats: 10, installations: 1, max_source_connections: 5 },
+          trial: { seats: -1, installations: 1, max_source_connections: 5 },
+          pro: { seats: -1, installations: 1, max_source_connections: 5 },
         },
       },
       {
         code: 'owlmask-sdk',
         features: {
-          trial: { algorithm_packs: 'all', pdf_redaction: true },
-          standard: { algorithm_packs: 'all', pdf_redaction: true },
+          trial: {
+            algorithm_packs: 'all',
+            pdf_redaction: true,
+            pdfRedaction: true,
+            imageMasking: true,
+            tabularSynthesis: true,
+            queueConsumers: true,
+            asyncProcessing: true,
+          },
+          pro: {
+            algorithm_packs: 'all',
+            pdf_redaction: true,
+            pdfRedaction: true,
+            imageMasking: true,
+            tabularSynthesis: true,
+            queueConsumers: true,
+            asyncProcessing: true,
+          },
         },
-        limits: { trial: { installations: 1 }, standard: { installations: 1 } },
-      },
-      {
-        code: 'owlmask-llm',
-        features: {
-          trial: { local_llm_masking: true },
-          standard: { local_llm_masking: true },
-        },
-        limits: { trial: { installations: 1 }, standard: { installations: 1 } },
-      },
-      {
-        code: 'owlmask-code',
-        features: {
-          trial: { schema_automation: true },
-          standard: { schema_automation: true },
-        },
-        limits: { trial: { installations: 1 }, standard: { installations: 1 } },
-      },
-      {
-        code: 'owlmask-complete',
-        features: { trial: {}, standard: {} },
-        limits: { trial: { installations: 1 }, standard: { installations: 1 } },
+        limits: { trial: { installations: 1 }, pro: { installations: 1 } },
       },
     ]);
   });
@@ -200,21 +172,21 @@ describe('catalog contract', () => {
       ...parsedPortalFixture(),
       products: parsedPortalFixture().products.slice(1),
     }],
-    ['malformed plan shape', replacePlan('owltable', 'standard', { limits: null })],
-    ['unsupported billing period', replacePlan('owltable', 'standard', { billingPeriod: 'WEEKLY' })],
-    ['malformed billing period', replacePlan('owltable', 'standard', { billingPeriod: 'yearly' })],
-    ['missing standard plan', {
+    ['malformed plan shape', replacePlan('owltable', 'pro', { limits: null })],
+    ['unsupported billing period', replacePlan('owltable', 'pro', { billingPeriod: 'WEEKLY' })],
+    ['malformed billing period', replacePlan('owltable', 'pro', { billingPeriod: 'yearly' })],
+    ['missing pro plan', {
       ...parsedPortalFixture(),
       products: parsedPortalFixture().products.map((product) => product.code === 'owltable'
-        ? { ...product, plans: product.plans.filter((plan) => plan.code !== 'standard') }
+        ? { ...product, plans: product.plans.filter((plan) => plan.code !== 'pro') }
         : product),
     }],
   ])('uses the complete static fallback for a %s', (_label, response) => {
     expect(resolveCatalog(response)).toBe(FALLBACK_CATALOG);
   });
 
-  it.each(['MONTHLY', 'ONE_TIME'])('rejects a supported but non-yearly canonical standard plan (%s)', (billingPeriod) => {
-    const response = replacePlan('owltable', 'standard', { billingPeriod });
+  it.each(['MONTHLY', 'ONE_TIME'])('rejects a supported but non-yearly canonical pro plan (%s)', (billingPeriod) => {
+    const response = replacePlan('owltable', 'pro', { billingPeriod });
 
     expect(parseCatalogResponse(response)).not.toBeNull();
     expect(resolveCatalog(response)).toBe(FALLBACK_CATALOG);

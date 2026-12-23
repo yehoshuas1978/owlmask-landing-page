@@ -7,7 +7,7 @@ import JsonLd from '@/components/JsonLd';
 import { FALLBACK_CATALOG, formatCatalogTerms, getCatalogProduct } from '@/lib/catalog';
 
 const owltable = getCatalogProduct(FALLBACK_CATALOG, 'owltable');
-const complete = getCatalogProduct(FALLBACK_CATALOG, 'owlmask-complete');
+const owlmaskSdk = getCatalogProduct(FALLBACK_CATALOG, 'owlmask-sdk');
 
 export const metadata: Metadata = {
     title: 'OwlTable vs. Tonic.ai | The Self-Hosted Masking Alternative',
@@ -123,7 +123,7 @@ export default function CompareTonic() {
                         <DollarSign className="w-10 h-10 text-blue-400 mb-6" />
                         <h3 className="text-2xl font-bold mb-4">Pricing you can read</h3>
                         <p className="text-gray-400 leading-relaxed">
-                            {owltable.name} is {formatCatalogTerms(owltable)}; {complete.name} is {formatCatalogTerms(complete)}. Both are on the pricing section of this site, not behind a discovery call. Budgeting shouldn’t require a sales cycle.
+                            {owltable.name} is {formatCatalogTerms(owltable)}; {owlmaskSdk.name} is {formatCatalogTerms(owlmaskSdk)}. Both are on the pricing section of this site, not behind a discovery call. Budgeting shouldn’t require a sales cycle.
                         </p>
                     </div>
                     <div className="bg-zinc-900/40 border border-zinc-800 p-8 rounded-2xl hover:bg-zinc-900/60 transition-colors">

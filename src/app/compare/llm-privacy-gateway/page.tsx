@@ -7,11 +7,11 @@ import JsonLd from '@/components/JsonLd';
 import { FALLBACK_CATALOG, formatCatalogTerms, getCatalogProduct } from '@/lib/catalog';
 import { portalOrigin } from '@/lib/portal';
 
-const owlmaskLlm = getCatalogProduct(FALLBACK_CATALOG, 'owlmask-llm');
+const owlmaskSdk = getCatalogProduct(FALLBACK_CATALOG, 'owlmask-sdk');
 
 export const metadata: Metadata = {
-    title: 'OwlMask LLM vs. Cloud DLPs & Private AI | Zero-Trust AI Egress Gateway',
-    description: 'Compare OwlMask LLM against Google Cloud SDP, AWS Comprehend, and Private AI. See why a self-hosted, fail-closed LLM egress gateway with math-preserving masking protects enterprise AI workflows.',
+    title: 'OwlMask SDK vs. Cloud DLPs & Private AI | Self-Hosted AI Privacy Engine',
+    description: 'Compare OwlMask SDK and its built-in LiteLLM guardrail against Google Cloud SDP, AWS Comprehend, and Private AI. Self-hosted PII masking with math-preserving profiles and streaming rehydration.',
     alternates: { canonical: '/compare/llm-privacy-gateway' },
 };
 
@@ -23,7 +23,7 @@ const rows = [
     },
     {
         feature: 'LLM Egress Architecture',
-        owlmask: { ok: true, text: 'Fail-closed egress firewall. Aborts immediately if masking is uncertain.' },
+        owlmask: { ok: true, text: 'Direct REST API plus bundled LiteLLM guardrail plugin with strict assurance policies.' },
         other: { ok: false, text: 'Passive detection API only. Applications must build their own proxy.' },
     },
     {
@@ -48,7 +48,7 @@ const rows = [
     },
     {
         feature: 'Pricing Model',
-        owlmask: { ok: true, text: `Flat self-hosted rate (${formatCatalogTerms(owlmaskLlm)}). Predictable budget.` },
+        owlmask: { ok: true, text: `Flat self-hosted rate (${formatCatalogTerms(owlmaskSdk)}). Predictable budget.` },
         other: { ok: false, text: 'Per-character / per-request meter billing that scales with AI usage.' },
     },
 ];
@@ -59,11 +59,11 @@ export default function CompareLlmPrivacyGateway() {
             <JsonLd data={{
                 '@context': 'https://schema.org',
                 '@type': 'WebPage',
-                name: 'OwlMask LLM vs. Cloud DLPs & Private AI',
+                name: 'OwlMask SDK vs. Cloud DLPs & Private AI',
                 description: metadata.description,
                 url: 'https://www.owltable.net/compare/llm-privacy-gateway',
                 about: [
-                    { '@type': 'SoftwareApplication', name: owlmaskLlm.name, url: 'https://www.owltable.net/#pricing' },
+                    { '@type': 'SoftwareApplication', name: owlmaskSdk.name, url: 'https://www.owltable.net/#pricing' },
                     { '@type': 'SoftwareApplication', name: 'Google Cloud Sensitive Data Protection' },
                     { '@type': 'SoftwareApplication', name: 'Private AI' },
                 ],
@@ -86,7 +86,7 @@ export default function CompareLlmPrivacyGateway() {
                         </span>
                     </h1>
                     <p className="text-xl md:text-2xl text-gray-400 max-w-3xl mx-auto">
-                        Why send unmasked text to cloud APIs just to mask it? OwlMask LLM is a fail-closed egress firewall that keeps customer PII inside your perimeter and preserves exact numbers for AI calculations.
+                        Why send unmasked text to cloud APIs just to mask it? OwlMask SDK runs inside your perimeter—directly via REST API or through its optional LiteLLM guardrail—keeping customer PII local while preserving exact numbers for AI calculations.
                     </p>
                 </div>
 
@@ -99,7 +99,7 @@ export default function CompareLlmPrivacyGateway() {
                                     <th className="p-6 border-b border-zinc-800 text-xl font-semibold text-gray-300 w-1/3">Feature</th>
                                     <th className="p-6 border-b border-zinc-800 bg-amber-900/20 w-1/3 border-l border-zinc-800">
                                         <div className="text-2xl font-bold text-amber-400 flex items-center gap-2">
-                                            <Zap className="h-6 w-6" /> OwlMask LLM
+                                            <Zap className="h-6 w-6" /> OwlMask SDK
                                         </div>
                                     </th>
                                     <th className="p-6 border-b border-zinc-800 text-xl font-semibold text-gray-400 w-1/3 border-l border-zinc-800">
@@ -156,7 +156,7 @@ export default function CompareLlmPrivacyGateway() {
                         </div>
                         <h3 className="text-2xl font-bold text-white mb-3">3. Fail-Closed Egress Boundary</h3>
                         <p className="text-gray-400 leading-relaxed text-sm">
-                            Passive detection APIs leave proxying and error-handling to your application code. If a timeout occurs, naive apps fail open. OwlMask LLM sits as a hard gate at the egress boundary: if masking is incomplete or returns an <code className="text-amber-300 bg-amber-950/50 px-1 py-0.5 rounded">ABSTAIN</code>, the upstream call is blocked.
+                            Passive detection APIs leave assurance and error-handling to guesswork. OwlMask SDK enforces explicit assurance policies (including <code className="text-amber-300 bg-amber-950/50 px-1 py-0.5 rounded">ABSTAIN</code> and <code className="text-amber-300 bg-amber-950/50 px-1 py-0.5 rounded">BLOCK</code>) and ships with a ready-to-run LiteLLM guardrail plugin so unassured prompts stop before reaching upstream providers.
                         </p>
                     </div>
                 </div>
@@ -167,7 +167,7 @@ export default function CompareLlmPrivacyGateway() {
                         Protect Your Enterprise AI Egress Today
                     </h2>
                     <p className="text-gray-400 max-w-2xl mx-auto mb-8 text-lg">
-                        Test OwlMask LLM on your own infrastructure with real prompts, real documents, and your choice of local or hosted models.
+                        Test OwlMask SDK on your own infrastructure with real prompts, real documents, and your choice of local or hosted models.
                     </p>
                     <div className="flex flex-col sm:flex-row gap-4 justify-center">
                         <a
